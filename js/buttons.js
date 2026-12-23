@@ -1884,24 +1884,7 @@ function setSelected(container, button) {
         .forEach(b => b.classList.remove("selected"));
     button.classList.add("selected");
 }
-function getName(items, itemId) {
-    const item = getItem(items, itemId);
-    return (
-        item.view?.normal?.ja?.name ??
-        item.view?.normal2?.ja?.name ??
-        item.view?.normal3?.ja?.name ??
-        item.view?.normal4?.ja?.name ??
-        item.view?.normal5?.ja?.name ??
-        item.view?.small?.ja?.name ??
-        item.view?.full?.ja?.name ??
-        item.view?.small1?.ja?.name ??
-        item.view?.small2?.ja?.name ??
-        item.view?.full_small?.ja?.name ??
-        item.view?.full_small1?.ja?.name ??
-        item.view?.full_small2?.ja?.name ??
-        ""
-    );
-}
+
 const observer = new MutationObserver(mutations => {
     for (const mutation of mutations) {
         if (mutation.attributeName === "hidden") {
