@@ -486,20 +486,20 @@ function createTypeButtons() {
                     nextBtn.disabled =
                         nextBtn.dataset.noNextData === "true" ||
                         (!isNoNext && isSpecialType);
-                    if (nextBtn.dataset.noNextData === "true") {
-                        const nextName = nextBtn.textContent.trim();
-                        setButtonDisabled(
-                            nextBtn,
-                            true,
-                            `「${nextName}」の表示データはありません。`
-                        );
-                    } else if (isSpecialType) {
-                        setButtonDisabled(
-                            nextBtn,
-                            true,
-                            `「${label}」では次駅を表示しません。`
-                        );
-                    }
+                    if (isSpecialType) {
+            setButtonDisabled(
+                nextBtn,
+                true,
+                `「${label}」では次駅を表示しません。`
+            );
+        } else if (nextBtn.dataset.noNextData === "true") {
+            const nextName = nextBtn.textContent.trim();
+            setButtonDisabled(
+                nextBtn,
+                true,
+                `「${nextName}」の表示データはありません。`
+            );
+        }
                 })
                 informationButtons.forEach(informationBtn => {
                     const isNoInformation = informationBtn.textContent.trim() === "案内なし";
@@ -2146,18 +2146,18 @@ function setupVehicleUI() {
         nextBtn.disabled =
                         nextBtn.dataset.noNextData === "true" ||
                         (!isNoNext && isSpecialType);
-        if (nextBtn.dataset.noNextData === "true") {
+        if (isSpecialType) {
+            setButtonDisabled(
+                nextBtn,
+                true,
+                `「${label}」では次駅を表示しません。`
+            );
+        } else if (nextBtn.dataset.noNextData === "true") {
             const nextName = nextBtn.textContent.trim();
             setButtonDisabled(
                 nextBtn,
                 true,
                 `「${nextName}」の表示データはありません。`
-            );
-        } else if (isSpecialType) {
-            setButtonDisabled(
-                nextBtn,
-                true,
-                `「${label}」では次駅を表示しません。`
             );
         }
     })
