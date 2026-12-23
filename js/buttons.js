@@ -1,3 +1,44 @@
+function updateDestinationViewError(destinationId, nextId) {
+    const error = document.getElementById("error");
+    if (!error) return;
+
+    if (!destinationId) {
+        error.hidden = true;
+        return;
+    }
+
+    const dest = getItem("destination", destinationId);
+    const normalView = dest?.view?.normal;
+    const smallView = dest?.view?.small;
+
+    const getMissingDataType = view => {
+        if (!view) return "表示データ";
+        if (!view.ja) return "日本語の表示データ";
+        if (!view.en || view.en.data === null) return "英語の表示データ";
+        return null;
+    };
+
+    const normalMissing = getMissingDataType(normalView);
+    const smallMissing = getMissingDataType(smallView);
+    const destinationName = getName("destination", destinationId);
+
+    if (normalMissing && smallMissing) {
+        error.hidden = false;
+        error.textContent = `「${destinationName}」（次駅なし・次駅あり）の表示データがありません。`;
+        return;
+    }
+
+    const isNextMissing = nextId === null;
+    const missingType = isNextMissing ? normalMissing : smallMissing;
+    if (missingType) {
+        const nextLabel = isNextMissing ? "次駅なし" : "次駅あり";
+        error.hidden = false;
+        error.textContent = `「${destinationName}」（${nextLabel}）の${missingType}はありません。`;
+    } else {
+        error.hidden = true;
+    }
+}
+
 function createTypeButtons() {
     const container = document.getElementById("typeButtons");
     container.innerHTML = "";
@@ -815,24 +856,7 @@ function createDestinationButtons() {
             setTimeSetting();
         }
         startRenderLoop();
-        if (destinationId) { 
-            const dest = getItem("destination", destinationId);
-            const error = document.getElementById("error");
-            if (nextId === null && !dest.view.normal) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
-            } else if (nextId !== null && !dest.view.small) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
-            } else if (nextId !== null && !dest.view.small.ja) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-            } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
-            } else {
-                error.hidden = true;
-            }
+        updateDestinationViewError(destinationId, nextId);
         }
     });
     container.appendChild(normalBtn);
@@ -1065,23 +1089,7 @@ function createDestinationButtons() {
                         setTimeSetting();
                     }
                     startRenderLoop();
-                    if (destinationId) { 
-                        const error = document.getElementById("error");
-                        if (nextId === null && !dest.view.normal) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
-                        } else if (nextId !== null && !dest.view.small) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
-                        } else if (nextId !== null && !dest.view.small.ja) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-                        } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
-                        } else {
-                            error.hidden = true;
-                        }
+                    updateDestinationViewError(destinationId, nextId);
                     }
                 });
             groupContainer.appendChild(btn);
@@ -1201,23 +1209,7 @@ function createDestinationButtons() {
                     setTimeSetting();
                 }
                 startRenderLoop();
-                if (destinationId) { 
-                    const error = document.getElementById("error");
-                    if (nextId === null && !dest.view.normal) {
-                        error.hidden = false;
-                        error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
-                    } else if (nextId !== null && !dest.view.small) {
-                        error.hidden = false;
-                        error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
-                    } else if (nextId !== null && !dest.view.small.ja) {
-                        error.hidden = false;
-                        error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-                    } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
-                        error.hidden = false;
-                        error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
-                    } else {
-                        error.hidden = true;
-                    }
+                updateDestinationViewError(destinationId, nextId);
                 }
             });
             document.querySelectorAll("#destinationButtons button").forEach(destinationBtn => {
@@ -1263,24 +1255,7 @@ function createNextModeButtons() {
             setTimeSetting();
         }
         startRenderLoop();
-        if (destinationId) { 
-            const dest = getItem("destination", destinationId);
-            const error = document.getElementById("error");
-            if (nextId === null && !dest.view.normal) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
-            } else if (nextId !== null && !dest.view.small) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
-            } else if (nextId !== null && !dest.view.small.ja) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-            } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
-                error.hidden = false;
-                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
-            } else {
-                error.hidden = true;
-            }
+        updateDestinationViewError(destinationId, nextId);
         }
     });
     container.appendChild(normalBtn);
@@ -1368,24 +1343,7 @@ function createNextModeButtons() {
                         setTimeSetting();
                     }
                     startRenderLoop();
-                    if (destinationId) { 
-                        const dest = getItem("destination", destinationId);
-                        const error = document.getElementById("error");
-                        if (nextId === null && !dest.view.normal) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
-                        } else if (nextId !== null && !dest.view.small) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
-                        } else if (nextId !== null && !dest.view.small.ja) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-                        } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
-                            error.hidden = false;
-                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
-                        } else {
-                            error.hidden = true;
-                        }
+                    updateDestinationViewError(destinationId, nextId);
                     }
                 });
             groupContainer.appendChild(btn);
@@ -2290,24 +2248,7 @@ function setupVehicleUI() {
         }
     });
 
-    if (destinationId) { 
-        const dest = getItem("destination", destinationId);
-        const error = document.getElementById("error");
-        if (nextId === null && !dest.view.normal) {
-            error.hidden = false;
-            error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
-        } else if (nextId !== null && !dest.view.small) {
-            error.hidden = false;
-            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
-        } else if (nextId !== null && !dest.view.small.ja) {
-            error.hidden = false;
-            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-        } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
-            error.hidden = false;
-            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
-        } else {
-            error.hidden = true;
-        }
+    updateDestinationViewError(destinationId, nextId);
     }
 
     const verticalSlide = document.getElementById("verticalSlide");
