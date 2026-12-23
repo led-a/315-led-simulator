@@ -857,7 +857,6 @@ function createDestinationButtons() {
         }
         startRenderLoop();
         updateDestinationViewError(destinationId, nextId);
-        }
     });
     container.appendChild(normalBtn);
     if (config.destinationDistinction) {
@@ -1090,7 +1089,6 @@ function createDestinationButtons() {
                     }
                     startRenderLoop();
                     updateDestinationViewError(destinationId, nextId);
-                    }
                 });
             groupContainer.appendChild(btn);
             });
@@ -1210,7 +1208,6 @@ function createDestinationButtons() {
                 }
                 startRenderLoop();
                 updateDestinationViewError(destinationId, nextId);
-                }
             });
             document.querySelectorAll("#destinationButtons button").forEach(destinationBtn => {
                 if (destinationBtn.textContent.trim() === "横浜・大船" || destinationBtn.textContent.trim() === "aa") {
@@ -1256,7 +1253,6 @@ function createNextModeButtons() {
         }
         startRenderLoop();
         updateDestinationViewError(destinationId, nextId);
-        }
     });
     container.appendChild(normalBtn);
     if (config.nextModeDistinction) {
@@ -1344,7 +1340,6 @@ function createNextModeButtons() {
                     }
                     startRenderLoop();
                     updateDestinationViewError(destinationId, nextId);
-                    }
                 });
             groupContainer.appendChild(btn);
             });
