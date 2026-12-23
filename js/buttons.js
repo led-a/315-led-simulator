@@ -2232,7 +2232,6 @@ function setupVehicleUI() {
     });
 
     updateDestinationViewError(destinationId, nextId);
-    }
 
     const verticalSlide = document.getElementById("verticalSlide");
 
