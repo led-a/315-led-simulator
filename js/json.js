@@ -19,3 +19,26 @@ function getItem(categoryId, itemId) {
 
     return null;
 }
+
+function getName(items, itemId) {
+    if (itemId == null) return "";
+
+    const item = getItem(items, itemId);
+    if (!item) return "";
+
+    return (
+        item.view?.normal?.ja?.name ??
+        item.view?.normal2?.ja?.name ??
+        item.view?.normal3?.ja?.name ??
+        item.view?.normal4?.ja?.name ??
+        item.view?.normal5?.ja?.name ??
+        item.view?.small?.ja?.name ??
+        item.view?.full?.ja?.name ??
+        item.view?.small1?.ja?.name ??
+        item.view?.small2?.ja?.name ??
+        item.view?.full_small?.ja?.name ??
+        item.view?.full_small1?.ja?.name ??
+        item.view?.full_small2?.ja?.name ??
+        ""
+    );
+}
