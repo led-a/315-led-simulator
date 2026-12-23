@@ -13,8 +13,13 @@ function updateDestinationViewError(destinationId, nextId) {
 
     const getMissingDataType = view => {
         if (!view) return "表示データ";
-        if (!view.ja) return "日本語の表示データ";
-        if (!view.en || view.en.data === null) return "英語の表示データ";
+
+        const jaMissing = !view.ja || view.ja.data === null;
+        const enMissing = !view.en || view.en.data === null;
+
+        if (jaMissing && enMissing) return "表示データ";
+        if (jaMissing) return "日本語の表示データ";
+        if (enMissing) return "英語の表示データ";
         return null;
     };
 
