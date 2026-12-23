@@ -483,7 +483,9 @@ function createTypeButtons() {
                 })
                 nextButtons.forEach(nextBtn => {
                     const isNoNext = nextBtn.textContent.trim() === "次駅なし";
-                    nextBtn.disabled = !isNoNext && isSpecialType;
+                    nextBtn.disabled =
+                        nextBtn.dataset.noNextData === "true" ||
+                        (!isNoNext && isSpecialType);
                     if (isSpecialType) {
                         setButtonDisabled(
                             nextBtn,
@@ -1271,6 +1273,7 @@ function createNextModeButtons() {
                 group.items.forEach(item => {
                     const btn = document.createElement("button");
                     btn.dataset.nextId = item.id;
+                    btn.dataset.noNextData = String(hasNoNextData(item));
                     btn.disabled = hasNoNextData(item);
                     if (item.id === nextId) {
                         btn.classList.add("selected");
@@ -1319,6 +1322,7 @@ function createNextModeButtons() {
             group.items.forEach(item => {
                 const btn = document.createElement("button");
                     btn.dataset.nextId = item.id;
+                    btn.dataset.noNextData = String(hasNoNextData(item));
                     btn.disabled = hasNoNextData(item);
                 if (item.id === nextId) {
                     btn.classList.add("selected");
@@ -1362,6 +1366,7 @@ function createNextModeButtons() {
         category?.items.forEach(item => {
             const btn = document.createElement("button");
                     btn.dataset.nextId = item.id;
+                    btn.dataset.noNextData = String(hasNoNextData(item));
                     btn.disabled = hasNoNextData(item);
             if (item.id === nextId) {
                 btn.classList.add("selected");
@@ -2116,7 +2121,9 @@ function setupVehicleUI() {
     })
     nextButtons.forEach(nextBtn => {
         const isNoNext = nextBtn.textContent.trim() === "次駅なし";
-        nextBtn.disabled = !isNoNext && isSpecialType;
+        nextBtn.disabled =
+                        nextBtn.dataset.noNextData === "true" ||
+                        (!isNoNext && isSpecialType);
         if (isSpecialType) {
             setButtonDisabled(
                 nextBtn,
