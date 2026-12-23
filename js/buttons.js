@@ -486,10 +486,17 @@ function createTypeButtons() {
                     nextBtn.disabled =
                         nextBtn.dataset.noNextData === "true" ||
                         (!isNoNext && isSpecialType);
-                    if (isSpecialType) {
+                    if (nextBtn.dataset.noNextData === "true") {
+                        const nextName = nextBtn.textContent.trim();
                         setButtonDisabled(
                             nextBtn,
-                            isSpecialType,
+                            true,
+                            `「${nextName}」の表示データはありません。`
+                        );
+                    } else if (isSpecialType) {
+                        setButtonDisabled(
+                            nextBtn,
+                            true,
                             `「${label}」では次駅を表示しません。`
                         );
                     }
@@ -1286,6 +1293,11 @@ function createNextModeButtons() {
                         item.name ??
                         "no-name";
                     btn.textContent = label;
+                    setButtonDisabled(
+                        btn,
+                        hasNoNextData(item),
+                        `「${label}」の表示データはありません。`
+                    );
                     btn.addEventListener("click", () => {
                         setSelected(container, btn);
                         const subSelectedNext = container.querySelector("button.sub_selected");
@@ -1335,6 +1347,11 @@ function createNextModeButtons() {
                     item.name ??
                     "no-name";
                 btn.textContent = label;
+                    setButtonDisabled(
+                        btn,
+                        hasNoNextData(item),
+                        `「${label}」の表示データはありません。`
+                    );
                 if (label.length > 6) {
                     btn.style.fontSize = "10px";
                 }
@@ -1381,6 +1398,11 @@ function createNextModeButtons() {
                 item.name ??
                 "no-name";
             btn.textContent = label;
+                    setButtonDisabled(
+                        btn,
+                        hasNoNextData(item),
+                        `「${label}」の表示データはありません。`
+                    );
             if (label.length > 6) {
                 btn.style.fontSize = "10px";
             }
@@ -2124,10 +2146,17 @@ function setupVehicleUI() {
         nextBtn.disabled =
                         nextBtn.dataset.noNextData === "true" ||
                         (!isNoNext && isSpecialType);
-        if (isSpecialType) {
+        if (nextBtn.dataset.noNextData === "true") {
+            const nextName = nextBtn.textContent.trim();
             setButtonDisabled(
                 nextBtn,
-                isSpecialType,
+                true,
+                `「${nextName}」の表示データはありません。`
+            );
+        } else if (isSpecialType) {
+            setButtonDisabled(
+                nextBtn,
+                true,
                 `「${label}」では次駅を表示しません。`
             );
         }
