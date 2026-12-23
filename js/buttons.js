@@ -17,7 +17,7 @@ function updateDestinationViewError(destinationId, nextId) {
         const jaMissing = !view.ja || view.ja.data === null;
         const enMissing = !view.en || view.en.data === null;
 
-        if (jaMissing && enMissing) return "表示データ";
+        if (jaMissing && enMissing) return "日本語・英語の表示データ";
         if (jaMissing) return "日本語の表示データ";
         if (enMissing) return "英語の表示データ";
         return null;
@@ -29,7 +29,10 @@ function updateDestinationViewError(destinationId, nextId) {
 
     if (normalMissing && smallMissing) {
         error.hidden = false;
-        error.textContent = `「${destinationName}」（次駅なし・次駅あり）の表示データがありません。`;
+        error.textContent =
+            `「${destinationName}」の表示データがありません。\n` +
+            `次駅なし：${normalMissing}がありません。\n` +
+            `次駅あり：${smallMissing}がありません。`;
         return;
     }
 
