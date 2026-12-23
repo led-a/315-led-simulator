@@ -1232,6 +1232,9 @@ function createNextModeButtons() {
     container.innerHTML = "";
     const nextModeCategory = getCategory("next");
     if (!nextModeCategory) return;
+    const hasNoNextData = item =>
+        item.view?.normal?.ja?.data === null &&
+        item.view?.normal?.en?.data === null;
     const normalBtn = document.createElement("button");
     container.classList.remove("groupedButtons", "normalButtons");
     if (config.nextModeDistinction) {
@@ -1268,6 +1271,7 @@ function createNextModeButtons() {
                 group.items.forEach(item => {
                     const btn = document.createElement("button");
                     btn.dataset.nextId = item.id;
+                    btn.disabled = hasNoNextData(item);
                     if (item.id === nextId) {
                         btn.classList.add("selected");
                     } else if (item.id === previousNextId) {
@@ -1315,6 +1319,7 @@ function createNextModeButtons() {
             group.items.forEach(item => {
                 const btn = document.createElement("button");
                     btn.dataset.nextId = item.id;
+                    btn.disabled = hasNoNextData(item);
                 if (item.id === nextId) {
                     btn.classList.add("selected");
                 } else if (item.id === previousNextId) {
@@ -1357,6 +1362,7 @@ function createNextModeButtons() {
         category?.items.forEach(item => {
             const btn = document.createElement("button");
                     btn.dataset.nextId = item.id;
+                    btn.disabled = hasNoNextData(item);
             if (item.id === nextId) {
                 btn.classList.add("selected");
             } else if (item.id === previousNextId) {
