@@ -30,9 +30,8 @@ function updateDestinationViewError(destinationId, nextId) {
     if (normalMissing && smallMissing) {
         error.hidden = false;
         error.textContent =
-            `「${destinationName}」の表示データがありません。\n` +
-            `次駅なし：${normalMissing}がありません。\n` +
-            `次駅あり：${smallMissing}がありません。`;
+            `「${destinationName}」（次駅なし）の${normalMissing}はありません。\n` +
+            `「${destinationName}」（次駅あり）の${smallMissing}はありません。`;
         return;
     }
 
