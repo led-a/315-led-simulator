@@ -468,9 +468,9 @@ function createTypeButtons() {
                 });
                 carNumberButtons.forEach(carNumberBtn => {
                     const isNoCarNumber = carNumberBtn.textContent.trim() === "号車なし";
-                    carNumberBtn.disabled = !isNoCarNumber && label === "回送";
+                    carNumberBtn.disabled = !isNoCarNumber && label === "aa";
                     const cursorLabel2 = document.getElementById ("cursorLabel2");
-                    if (label === "回送") {
+                    if (label === "aa") {
                         cursorLabel2.textContent = `「回送」では号車を表示しません。`
                     }
                 })
@@ -2095,9 +2095,9 @@ function setupVehicleUI() {
     });
     carNumberButtons.forEach(carNumberBtn => {
         const isNoCarNumber = carNumberBtn.textContent.trim() === "号車なし";
-        carNumberBtn.disabled = !isNoCarNumber && label === "回送";
+        carNumberBtn.disabled = !isNoCarNumber && label === "aa";
         const cursorLabel2 = document.getElementById ("cursorLabel2");
-        if (label === "回送") {
+        if (label === "aa") {
             cursorLabel2.textContent = `「回送」では号車を表示しません。`
         }
     })
